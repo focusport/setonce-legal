@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – Stay Focus</title>
+  <title>Privacy Policy – SetOnce</title>
   <style>
     :root { --bg: #F6F7F4; --card: #FFFFFF; --border: #E3E7E2; --primary: #1F6F5C; --text: #14201B; --muted: #55625C; --tint: #DCEBE5; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
@@ -22,20 +22,20 @@
   <div class="wrap">
     <div class="card">
       <a href="index.html">← Legal Center</a>
-      <h1>Privacy Policy for Stay Focus</h1>
+      <h1>Privacy Policy for SetOnce</h1>
       <div class="badge">100% On-Device · Zero Telemetry · Zero Data Collection</div>
-      <p><strong>Last Updated:</strong> December 2026 · <strong>Application:</strong> Stay Focus (<code>com.stayfocus.app</code>) · <strong>Contact:</strong> <a href="mailto:stayfocus.dev@gmail.com">stayfocus.dev@gmail.com</a></p>
+      <p><strong>Last Updated:</strong> December 2026 · <strong>Application:</strong> SetOnce (<code>com.setonce.app</code>) · <strong>Contact:</strong> <a href="mailto:stayfocus.dev@gmail.com">stayfocus.dev@gmail.com</a></p>
 
       <h2>1. Executive Summary: 100% On-Device Architecture</h2>
-      <p>Stay Focus is built with a strict local-first, zero-telemetry architecture:</p>
+      <p>SetOnce is built with a strict local-first, zero-telemetry architecture:</p>
       <ul>
         <li><strong>Zero Personal Data Collection:</strong> We do not collect, store, transmit, sell, or share your personal data, screen time logs, visited URLs, app usage statistics, or device identifiers.</li>
-        <li><strong>No Cloud Servers or Trackers:</strong> Stay Focus does not connect to any analytics service, remote database, ad network, or crash telemetry provider.</li>
+        <li><strong>No Cloud Servers or Trackers:</strong> SetOnce does not connect to any analytics service, remote database, ad network, or crash telemetry provider.</li>
         <li><strong>100% Offline Processing:</strong> All rules, daily/hourly limits, wait timers, eye-protection cycles, adult content filters, and strict session timers are processed and stored exclusively on your device using Android's private internal storage (Room/SQLite &amp; DataStore).</li>
       </ul>
 
-      <h2>2. How Stay Focus Works</h2>
-      <p>Stay Focus helps users reduce smartphone addiction and avoid distractions through:</p>
+      <h2>2. How SetOnce Works</h2>
+      <p>SetOnce helps users reduce smartphone addiction and avoid distractions through:</p>
       <ul>
         <li><strong>Daily &amp; Hourly App Limits:</strong> Tracks foreground app time locally and locks apps when daily or rolling 60-minute hourly caps are reached.</li>
         <li><strong>Wait Timers &amp; Eye Protection Cycles:</strong> Pauses app launches for 1–10 minutes or enforces repeating Use-Wait cycles (e.g., 10 min Use, 5 min Wait) with a non-intrusive side-edge timer pill.</li>
@@ -47,19 +47,26 @@
 
       <h3>A. Accessibility Service API (<code>BIND_ACCESSIBILITY_SERVICE</code>)</h3>
       <div class="callout">
-        <strong>Prominent Disclosure:</strong> Stay Focus uses the Android AccessibilityService API exclusively as a core user-facing digital wellbeing tool to detect when a restricted app, blocked short-form feed, or prohibited web domain is opened.
+        <strong>Prominent Disclosure:</strong> SetOnce uses the Android AccessibilityService API exclusively as a core user-facing digital wellbeing tool to detect when a restricted app, blocked short-form feed, or prohibited web domain is opened.
       </div>
       <ul>
         <li><strong>What Is Inspected:</strong> (1) The active foreground app package name; (2) Browser URL address bar text in supported browsers to block adult or restricted domains; (3) Android Settings window titles to prevent tampering during active locks.</li>
-        <li><strong>What Is NEVER Done:</strong> Stay Focus <strong>never</strong> reads, logs, or transmits keystrokes, passwords, chat messages, emails, or financial details. All matching happens ephemerally in memory.</li>
+        <li><strong>What Is NEVER Done:</strong> SetOnce <strong>never</strong> reads, logs, or transmits keystrokes, passwords, chat messages, emails, or financial details. All matching happens ephemerally in memory.</li>
         <li><strong>Banking &amp; Password Immunity:</strong> Password/PIN fields (<code>isPassword == true</code>) and major banking/UPI apps (Google Pay, PhonePe, Paytm, BHIM, SBI, HDFC, ICICI, Kotak, Axis) are hard-coded into our safety denylist and are never inspected.</li>
       </ul>
 
-      <h3>B. Device Administration API (<code>BIND_DEVICE_ADMIN</code>)</h3>
-      <p>Used voluntarily upon user opt-in to prevent accidental or impulsive one-tap uninstallation while focus limits are active. Users can deactivate Device Admin at any time in Android Settings or in-app Settings when no strict lock is active.</p>
+      <h3>B. Device Administration &amp; Device Owner API (<code>BIND_DEVICE_ADMIN</code>)</h3>
+      <div class="callout">
+        <strong>Prominent Disclosure:</strong> SetOnce requests optional Android Device Administrator permission (<code>BIND_DEVICE_ADMIN</code>) exclusively to help you prevent accidental or impulsive uninstallation and tampering while an active focus lock or strict session is running.
+      </div>
+      <ul>
+        <li><strong>Why We Ask For It:</strong> Prevents one-tap uninstallation or force-deactivation of SetOnce during an active focus lock, and (when optionally enabled in Strict Mode) enforces session-level anti-tamper protections such as locking automatic network time or restricting Safe Mode.</li>
+        <li><strong>What It NEVER Does:</strong> SetOnce <strong>never</strong> uses Device Administrator to collect personal data, track your location, read files, lock you out of phone calls/Emergency SOS, or wipe your device.</li>
+        <li><strong>Optional &amp; User-Controlled:</strong> Device Administrator is completely voluntary. You can revoke it at any time in <strong>SetOnce Settings &gt; Deactivate Device Admin</strong> or <strong>Android Settings &gt; Security &gt; Device admin apps</strong> whenever no strict lock session is active.</li>
+      </ul>
 
       <h3>C. Local DNS VPN Service (<code>VpnService</code>)</h3>
-      <p>Creates a local on-device loopback DNS sinkhole (<code>10.111.222.1</code>) that resolves blocked adult/social domains to <code>NXDOMAIN</code> and forwards clean DNS queries to <strong>Cloudflare Family Safe DNS (1.1.1.3)</strong>. Stay Focus never proxies, decrypts, or inspects encrypted HTTP/HTTPS web traffic.</p>
+      <p>Creates a local on-device loopback DNS sinkhole (<code>10.111.222.1</code>) that resolves blocked adult/social domains to <code>NXDOMAIN</code> and forwards clean DNS queries to <strong>Cloudflare Family Safe DNS (1.1.1.3)</strong>. SetOnce never proxies, decrypts, or inspects encrypted HTTP/HTTPS web traffic.</p>
 
       <h3>D. Usage Statistics Access (<code>PACKAGE_USAGE_STATS</code>)</h3>
       <p>Reads daily and hourly foreground app durations via Android's native <code>UsageStatsManager</code> strictly on-device to enforce user-configured limits and display screen time summaries.</p>
@@ -68,10 +75,10 @@
       <p><code>SYSTEM_ALERT_WINDOW</code> renders the Focus Shield and compact side-edge timer pill over blocked apps. Battery optimization exemption prevents OEM task killers from stopping active limit monitoring.</p>
 
       <h2>4. Third-Party Libraries</h2>
-      <p>Stay Focus uses only official open-source Android libraries (Jetpack Compose, Room, DataStore, Hilt, Kotlin Coroutines) and contains <strong>zero</strong> advertising, analytics, or tracking SDKs.</p>
+      <p>SetOnce uses only official open-source Android libraries (Jetpack Compose, Room, DataStore, Hilt, Kotlin Coroutines) and contains <strong>zero</strong> advertising, analytics, or tracking SDKs.</p>
 
       <h2>5. Children's Privacy &amp; Data Deletion</h2>
-      <p>Stay Focus collects zero data from any user, including children under 13. Uninstalling Stay Focus or clearing app storage in Android Settings permanently erases 100% of local data immediately.</p>
+      <p>SetOnce collects zero data from any user, including children under 13. Uninstalling SetOnce or clearing app storage in Android Settings permanently erases 100% of local data immediately.</p>
     </div>
   </div>
 </body>
